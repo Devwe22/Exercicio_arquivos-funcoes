@@ -1,3 +1,7 @@
+#Módulo | Python: Arquivos & Funções
+
+# Google Colab
+
 carros_csv_content = """id,valor_venda,valor_manutencao,portas,pessoas,porta_malas
 1,vhigh,med,2,2,small
 2,med,vhigh,2,2,small
@@ -17,6 +21,9 @@ carros_csv_content = """id,valor_venda,valor_manutencao,portas,pessoas,porta_mal
 
 with open('carros.csv', 'w') as f:
     f.write(carros_csv_content)
+
+
+
 
 musica_txt_content = """Roda Viva
 Chico Buarque
@@ -47,6 +54,9 @@ Roda moinho, roda pião
 with open("musica.txt", "w") as f:
     f.write(musica_txt_content)
 
+
+
+
 def extrai_coluna_csv(nome_arquivo: str, indice_coluna: int, tipo_dado: str):
     coluna = []
     with open(nome_arquivo, 'r') as arquivo:
@@ -65,6 +75,11 @@ def extrai_coluna_csv(nome_arquivo: str, indice_coluna: int, tipo_dado: str):
                     coluna.append(float(valor))
     return coluna
 
+
+
+
+# Testes para extrai_coluna_csv
+
 valor_venda = extrai_coluna_csv(
     nome_arquivo='./carros.csv',
     indice_coluna=1,
@@ -79,6 +94,9 @@ pessoas = extrai_coluna_csv(
 )
 print(f"Pessoas: {pessoas}")
 
+
+
+
 def extrai_linha_txt(nome_arquivo: str, numero_linha: int):
     palavras_linha = []
     with open(nome_arquivo, 'r') as arquivo:
@@ -87,5 +105,7 @@ def extrai_linha_txt(nome_arquivo: str, numero_linha: int):
             palavras_linha = linhas[numero_linha].strip().split(' ')
     return palavras_linha
 
+    # Testes para extrai_linha_txt
 linha10 = extrai_linha_txt(nome_arquivo='./musica.txt', numero_linha=10)
 print(f"Linha 10: {linha10}")
+
