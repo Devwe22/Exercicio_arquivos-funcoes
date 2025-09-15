@@ -25,8 +25,11 @@ with open('carros.csv', 'w') as f:
 
 
 
-musica_txt_content = """Roda Viva
+
+musica_txt_content = """
+Roda Viva
 Chico Buarque
+
 Tem dias que a gente se sente
 Como quem partiu ou morreu
 A gente estancou de repente
@@ -61,7 +64,6 @@ def extrai_coluna_csv(nome_arquivo: str, indice_coluna: int, tipo_dado: str):
     coluna = []
     with open(nome_arquivo, 'r') as arquivo:
         for linha in arquivo:
-            
             if linha.startswith('id,'):
                 continue
             elementos = linha.strip().split(',')
@@ -78,7 +80,6 @@ def extrai_coluna_csv(nome_arquivo: str, indice_coluna: int, tipo_dado: str):
 
 
 
-# Testes para extrai_coluna_csv
 
 valor_venda = extrai_coluna_csv(
     nome_arquivo='./carros.csv',
@@ -96,7 +97,6 @@ print(f"Pessoas: {pessoas}")
 
 
 
-
 def extrai_linha_txt(nome_arquivo: str, numero_linha: int):
     palavras_linha = []
     with open(nome_arquivo, 'r') as arquivo:
@@ -105,7 +105,8 @@ def extrai_linha_txt(nome_arquivo: str, numero_linha: int):
             palavras_linha = linhas[numero_linha].strip().split(' ')
     return palavras_linha
 
-    # Testes para extrai_linha_txt
 linha10 = extrai_linha_txt(nome_arquivo='./musica.txt', numero_linha=10)
 print(f"Linha 10: {linha10}")
+
+
 
